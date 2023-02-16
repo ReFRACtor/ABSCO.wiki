@@ -1,0 +1,33 @@
+Heavy water (HDO) is a special case in the absorption coefficient (_k_ or ABSCO) computation. Its calculation amounts to:
+
+1. providing an HDO profile for the pressure levels that are to be modeled
+2. running LBLRTM with HDO/isotopologue 162 spectroscopy, which is provided in the [AER Line File Releases](https://zenodo.org/record/4019178) (TO DO: replace with v3.8.2) along with the ASCII line parameters for full water vapor and other isotopologues.
+3. disabling the water vapor self and foreign continua
+4. using water vapor VMRs in the LBLRTM `TAPE5` and producing layer amounts -- _n<sub>WV</sub>_ -- in the resulting `TAPE7`
+5. calculating _k_ by dividing optical depths by the **HDO** layer amounts -- _n<sub>HDO</sub>_ = _n<sub>WV</sub>_ * _n<sub>HDO/WV</sub>_
+
+where _n<sub>HDO/WV</sub>_ is the fraction of HDO to water vapor.
+
+Some low-level details for modeling HDO in the ABSCO code are provided in #17, but the necessary, distilled details are in this Wiki page. We'll elaborate on items 1 and 2 in the sections that follow.
+
+# HDO Profile
+
+Currently, we have run ABSCO with a US Standard Atmosphere and the "standard" fraction of HDO to H2O (_n<sub>HDO/WV</sub>_). The [code](https://github.com/ReFRACtor/ABSCO/blob/hdo_dev/VMR/standard_atm_HDO_profile.py) to do this is in version control along with the [HDO standard atmosphere profile](https://github.com/ReFRACtor/ABSCO/blob/hdo_dev/VMR/HDO_example_profile.csv) in CSV form. The latter was generated with the former with:
+
+```
+standard_atm_HDO_profile.py
+```
+
+in the `VMR` subdirectory. By default, the standard HDO ratio of 3.107e-4 is applied to water vapor amounts at each pressure level provided by [`USS_AIRS_profile.csv`](https://github.com/ReFRACtor/ABSCO/blob/hdo_dev/VMR/USS_AIRS_profile.csv), and the corresponding CSV is written to the aforementioned `HDO_example_profile.csv`.
+
+For non-standard HDO ratios, users can apply the ratio with the `--hdo-scale` keyword argument into `standard_atm_HDO_profile.py`:
+
+```
+standard_atm_HDO_profile.py -s 3.4177e-4
+```
+
+where the scaling factor of 3.4177e-4 (10% augmentation of the standard ratio) is applied to all pressure levels. Again, the output file is written to `HDO_example_profile.csv`, which can be altered with the `--out-csv` keyword.
+
+If the HDO relative fraction is not constant, users will have to generate a CSV that resembles `HDO_example_profile.csv` and contains the HDO VMR (ppmv).
+
+# HDO ASCII Line File
