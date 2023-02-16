@@ -30,4 +30,10 @@ where the scaling factor of 3.4177e-4 (10% augmentation of the standard ratio) i
 
 If the HDO relative fraction is not constant, users will have to generate a CSV that resembles `HDO_example_profile.csv` and contains the HDO VMR (ppmv).
 
+Whatever the user specifies for the HDO profile path -- again, `HDO_example_profile.csv` by default -- will be used in the `hdofile` field of the input [configuration file](https://github.com/ReFRACtor/ABSCO#setup-configuration-file-). Profiles provided in the `vmrfile` and `hdofile` fields must be consistent in the number of pressure levels.
+
 # HDO ASCII Line File
+
+Utilizing ASCII line file parameters for only HDO or isotopologue 162 is the simplest way to use it with LBLRTM. Fortunately, the full water vapor line file can be broken up into its constituent isotopologues so users do not have to deduce HDO contributions with additional work. However, these parsed iso line files were not provided in the AER Line File releases after v3.7 and before 3.8.2, so end users are urged to [download a release](https://zenodo.org/record/3837550) (TO DO: replace with v3.8.2) with these constituent line file. Once users have those files locally, they can use the paths to, e.g., `01_h2o_162_only` (only HDO lines), as they would with the full water vapor line file (i.e., in the `tape1_path` of the aforementioned configuration file).
+
+For future line file releases, AER developers can generate constituent iso line files following the guidance in https://github.com/ReFRACtor/ABSCO/issues/17#issuecomment-1405197949.
