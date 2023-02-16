@@ -6,7 +6,7 @@ Heavy water (HDO) is a special case in the absorption coefficient (_k_ or ABSCO)
 4. using water vapor VMRs in the LBLRTM `TAPE5` and producing layer amounts -- _n<sub>WV</sub>_ -- in the resulting `TAPE7`
 5. calculating _k_ by dividing optical depths by the **HDO** layer amounts -- _n<sub>HDO</sub>_ = _n<sub>WV</sub>_ * _n<sub>HDO/WV</sub>_
 
-where _n<sub>HDO/WV</sub>_ is the fraction of HDO to water vapor.
+where _n<sub>HDO/WV</sub>_ is the fraction of HDO in water vapor.
 
 Some low-level details for modeling HDO in the ABSCO code are provided in #17, but the necessary, distilled details are in this Wiki page. We'll elaborate on items 1 and 2 in the sections that follow.
 
@@ -30,7 +30,7 @@ where the scaling factor of 3.4177e-4 (10% augmentation of the standard ratio) i
 
 If the HDO relative fraction is not constant, users will have to generate a CSV that resembles `HDO_example_profile.csv` and contains the HDO VMR (ppmv).
 
-Whatever the user specifies for the HDO profile path -- again, `HDO_example_profile.csv` by default -- will be used in the `hdofile` field of the input [configuration file](https://github.com/ReFRACtor/ABSCO#setup-configuration-file-). Profiles provided in the `vmrfile` and `hdofile` fields must be consistent in the number of pressure levels.
+Whatever the user specifies for the HDO profile path -- again, `HDO_example_profile.csv` by default -- will be used in the `hdofile` field of the input [configuration file](https://github.com/ReFRACtor/ABSCO#setup-configuration-file-). Profiles provided in the `vmrfile` and `hdofile` fields must be consistent in the number of pressure levels. Note that using different HDO amounts leads to very slightly different _k_ values, since differences in the number of molecules lead to different self and foreign widths and therefore different line shapes. This is of course true for any species with different self and foreign parameters. 
 
 # HDO ASCII Line File
 
