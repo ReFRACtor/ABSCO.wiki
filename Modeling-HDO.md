@@ -1,7 +1,7 @@
 Heavy water (HDO) is a special case in the absorption coefficient (_k_ or ABSCO) computation. Its process amounts to:
 
 1. providing an HDO profile for the pressure levels that are to be modeled
-2. running LBLRTM with HDO/isotopologue 162 spectroscopy, which is provided in the [AER Line File Releases](https://zenodo.org/record/4019178) (TO DO: replace with v3.8.2) along with the ASCII line parameters for full water vapor and other isotopologues.
+2. running LBLRTM with HDO/isotopologue 162 spectroscopy, which is provided in the [AER Line File Releases](https://zenodo.org/record/5498272) along with the ASCII line parameters for full water vapor and other isotopologues.
 3. disabling the water vapor self and foreign continua
 4. using water vapor VMRs in the LBLRTM `TAPE5` and producing layer amounts -- _n<sub>WV</sub>_ -- in the resulting `TAPE7`
 5. calculating _k_ by dividing optical depths by the **HDO** layer amounts -- _n<sub>HDO</sub>_ = _n<sub>WV</sub>_ * _n<sub>HDO/WV</sub>_
@@ -34,6 +34,6 @@ Whatever the user specifies for the HDO profile path -- again, `HDO_example_prof
 
 # HDO ASCII Line File
 
-Utilizing ASCII line file parameters for only HDO or isotopologue 162 is the simplest way to use it with LBLRTM. Fortunately, the full water vapor line file can be broken up into its constituent isotopologues so users do not have to deduce HDO contributions with additional work. However, these parsed iso line files were not provided in the AER Line File releases after v3.7 and before 3.8.2, so end users are urged to [download a release](https://zenodo.org/record/3837550) (TO DO: replace with v3.8.2) with these constituent line file. Once users have those files locally, they can use the paths to, e.g., `01_h2o_162_only` (only HDO lines), as they would with the full water vapor line file (i.e., in the `tape1_path` of the aforementioned configuration file).
+Utilizing ASCII line file parameters for only HDO or isotopologue 162 is the simplest way to use it with LBLRTM. Fortunately, the full water vapor line file can be broken up into its constituent isotopologues so users do not have to deduce HDO contributions with additional work. However, these parsed iso line files were not provided in the AER Line File releases after v3.7 and before 3.8.2, so end users are urged to [download a release](https://zenodo.org/record/5498272) with these constituent line file. Once users have those files locally, they can use the paths to, e.g., `01_h2o_162_only` (only HDO lines), as they would with the full water vapor line file (i.e., in the `tape1_path` of the aforementioned configuration file).
 
 For future line file releases, AER developers can generate constituent iso line files following the guidance in https://github.com/ReFRACtor/ABSCO/issues/17#issuecomment-1405197949.
