@@ -12,13 +12,13 @@ Some low-level details for modeling HDO in the ABSCO code are provided in #17, b
 
 # HDO Profile
 
-Currently, we have run ABSCO with a US Standard Atmosphere and the "standard" fraction of HDO to H2O (_n<sub>HDO/WV</sub>_). The [code](https://github.com/ReFRACtor/ABSCO/blob/hdo_dev/VMR/standard_atm_HDO_profile.py) (TO DO: update after merge onto `master`) to do this is in version control along with the [HDO standard atmosphere profile](https://github.com/ReFRACtor/ABSCO/blob/hdo_dev/VMR/HDO_example_profile.csv) (TO DO: update after merge onto `master`) in CSV form. The latter was generated with the former with:
+Currently, we have run ABSCO with a US Standard Atmosphere and the "standard" fraction of HDO to H2O (_n<sub>HDO/WV</sub>_). The [code](https://github.com/ReFRACtor/ABSCO/blob/master/VMR/standard_atm_HDO_profile.py) to do this is in version control along with the [HDO standard atmosphere profile](https://github.com/ReFRACtor/ABSCO/blob/master/VMR/HDO_example_profile.csv) in CSV form. The latter was generated with the former with:
 
 ```
 standard_atm_HDO_profile.py
 ```
 
-in the `VMR` subdirectory. By default, the standard HDO ratio of 3.107e-4 is applied to water vapor amounts at each pressure level provided by [`USS_AIRS_profile.csv`](https://github.com/ReFRACtor/ABSCO/blob/hdo_dev/VMR/USS_AIRS_profile.csv) (TO DO: update after merge onto `master`), and the corresponding CSV is written to the aforementioned `HDO_example_profile.csv`.
+in the `VMR` subdirectory. By default, the standard HDO ratio of 3.107e-4 is applied to water vapor amounts at each pressure level provided by [`USS_AIRS_profile.csv`](https://github.com/ReFRACtor/ABSCO/blob/master/VMR/USS_AIRS_profile.csv), and the corresponding CSV is written to the aforementioned `HDO_example_profile.csv`.
 
 For non-standard HDO ratios, users can apply the ratio with the `--hdo-scale` keyword argument into `standard_atm_HDO_profile.py`:
 
