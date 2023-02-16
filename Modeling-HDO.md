@@ -1,7 +1,7 @@
 Heavy water (HDO) is a special case in the absorption coefficient (_k_ or ABSCO) computation. The required steps are listed below:
 
 1. providing an HDO profile for the pressure levels that are to be modeled
-2. running LBLRTM with HDO/isotopologue 162 spectroscopy, which is provided in the [AER Line File Releases](https://zenodo.org/record/5498272) along with the the ASCII line parameters for full water vapor and other isotopologues.
+2. running LBLRTM with HDO/isotopologue 162 spectroscopy, which is provided in the [AER Line File Releases](https://zenodo.org/record/5498272) along with the ASCII line parameters for full water vapor and other isotopologues.
 3. disabling the water vapor self and foreign continua
 4. using water vapor VMRs in the LBLRTM `TAPE5` and producing layer amounts -- _n<sub>WV</sub>_ -- in the resulting `TAPE7`
 5. calculating _k_ by dividing optical depths by the **HDO** layer amounts -- _n<sub>HDO</sub>_ = _n<sub>WV</sub>_ * _n<sub>HDO/WV</sub>_
