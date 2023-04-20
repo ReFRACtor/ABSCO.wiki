@@ -10,6 +10,8 @@ where _n<sub>HDO/WV</sub>_ is the fraction of HDO in water vapor.
 
 Some low-level details for modeling HDO in the ABSCO code are provided in #17, but the necessary, distilled details are in this Wiki page. We'll elaborate on items 1 and 2 in the sections that follow.
 
+**When generating an HDO-only ABSCO file, Step 2 requires a change to the `.ini` configuration file compared to other species.** Specifically, the `tape1_path` option must be set to the `01_h2o_162_only` line file, and not one of the files containing primary H2O lines. Neglecting to change this will cause lines for all isotopologues to be used instead of just HDO, producing absorption coefficients that are too large.
+
 # HDO Profile
 
 Currently, we have run ABSCO with a US Standard Atmosphere and the "standard" fraction of HDO to H2O (_n<sub>HDO/WV</sub>_). The [code](https://github.com/ReFRACtor/ABSCO/blob/master/VMR/standard_atm_HDO_profile.py) to do this is in version control along with the [HDO standard atmosphere profile](https://github.com/ReFRACtor/ABSCO/blob/master/VMR/HDO_example_profile.csv) in CSV form. The latter was generated with the former with:
@@ -34,6 +36,12 @@ Whatever the user specifies for the HDO profile path -- again, `HDO_example_prof
 
 # HDO ASCII Line File
 
-Inclduding  only HDO (or isotopologue 162) line parameters in the ASCII line file is the simplest way to obtain HDO optical depths from LBLRTM. Fortunately, the full water vapor line file can be broken up into separate iso files for each of its constituent isotopologues, so users do not have to build this file themselves. However, these parsed iso line files were not provided in the AER Line File releases after v3.7 and before 3.8.2, so end users are urged to [download a release](https://zenodo.org/record/5498272) with these constituent line files. Once users have those files locally, they can use the paths to, e.g., `01_h2o_162_only` (only HDO lines) or `01_h2o_161_only (only the main H2O isotopologue), as they would with the full water vapor line file (i.e., in the `tape1_path` of the aforementioned configuration file).
+Including  only HDO (or isotopologue 162) line parameters in the ASCII line file is the simplest way to obtain HDO optical depths from LBLRTM. Fortunately, the full water vapor line file can be broken up into separate iso files for each of its constituent isotopologues, so users do not have to build this file themselves. However, these parsed iso line files were not provided in the AER Line File releases after v3.7 and before 3.8.2, so end users are urged to [download a release](https://zenodo.org/record/5498272) with these constituent line files. In that release, there are three variants of the line files:
+
+1. The main `aer_v_x.y.z` file in the `line_file` directory of the release, which contains lines for all species and all isotopologues.
+2. Per-species files, e.g. `01_H2O`, in each of the sub-directories under the `line_files_By_Molecule` directory of the release. These files contain lines for all isotopologues of that specie.
+3. Per-isotopologue files, e.g. `01_h2o_161_only`, in the same directories as the per-species files. These files contain lines for a single isotopologue.
+
+Once users have the v3.8.2 or later files locally, they can use the paths to to one of the per-isotopologue files, e.g. `01_h2o_162_only` (only HDO lines) or `01_h2o_161_only (only the main H2O isotopologue), as they would with the full water vapor line file (i.e., in the `tape1_path` of the aforementioned configuration file). If the HDO ABSCO coefficients or optical depths simulated using them are too large, confirm that the `.ini` configuration file for the HDO table uses the **162_only** line file as the `tape1_file`.
 
 For future line file releases, AER developers can generate constituent iso line files following the guidance in https://github.com/ReFRACtor/ABSCO/issues/17#issuecomment-1405197949.
